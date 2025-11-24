@@ -123,7 +123,9 @@ export default Component.extend({
     },
     close: function (e) {
       this._listeners.remove();
-      set(this, 'expanded', false);
+      if(!this.isDestroyed){
+        set(this, 'expanded', false);
+      }
       // TODO: Find a better way to do this without using next
       // This is needed so when you press shift tab to leave the menu
       // and go to the previous button, it doesn't focus the trigger for
