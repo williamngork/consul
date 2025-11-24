@@ -123,7 +123,7 @@ export default Component.extend({
     },
     close: function (e) {
       this._listeners.remove();
-      if(!this.isDestroyed){
+      if (!this.isDestroyed) {
         set(this, 'expanded', false);
       }
       // TODO: Find a better way to do this without using next
