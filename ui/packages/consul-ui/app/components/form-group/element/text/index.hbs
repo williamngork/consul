@@ -4,7 +4,7 @@
 }}
 
 <input
-  {{did-insert (optional @didinsert)}}
+  {{element-ref (optional @didinsert)}}
   {{on 'input' (optional @oninput)}}
   type="text"
   name={{@name}}
