@@ -5,6 +5,7 @@
 
 import Modifier from 'ember-modifier';
 import { inject as service } from '@ember/service';
+import { registerDestructor } from '@ember/destroyable';
 
 export default class ClickOutsideModifier extends Modifier {
   @service dom;
@@ -40,6 +41,14 @@ export default class ClickOutsideModifier extends Modifier {
         }
       }
     });
+
+    // Register destructor to cleanup listeners when the modifier is destroyed
+    registerDestructor(this, () => {
+      if (this.listeners) {
+        this.listeners.remove();
+        this.listeners = null;
+      }
+    });
   }
 
   removeListener() {
@@ -47,10 +56,5 @@ export default class ClickOutsideModifier extends Modifier {
       this.listeners.remove();
       this.listeners = null;
     }
-  }
-
-  willDestroy() {
-    super.willDestroy();
-    this.removeListener();
   }
 }
